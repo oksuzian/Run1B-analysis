@@ -1,0 +1,29 @@
+# Fill digi-origin ntuple (TTree only) from Run1B dig file.
+# Run from repo root: mu2e -c analysis/digi_origin_run1b.fcl
+# Output: analysis/digi_origin_run1b.root (digiOrigin TTree: run, subrun, evt, pdg, proc, p, strawId)
+#include "Offline/fcl/minimalMessageService.fcl"
+#include "Offline/fcl/standardServices.fcl"
+
+process_name : DigiOrigin
+
+source : {
+  module_type : RootInput
+  maxEvents   : -1
+  fileNames   : [ "dig.mu2e.CeEndpointMixLowTriggerable.Run1Bab_best_v1_2.001440_00000011.art" ]
+}
+
+services : @local::Services.Reco
+services.TFileService.fileName : "analysis/digi_origin_run1b.root"
+services.DbService.purpose : "Sim_best"
+services.DbService.version : "v1_2"
+
+physics : {
+  analyzers : {
+    digiOrigin : {
+      module_type : DigiOriginDiag
+      StrawDigiMCCollection : "compressDigiMCs"
+    }
+  }
+  e1 : [ digiOrigin ]
+  end_paths : [ e1 ]
+}

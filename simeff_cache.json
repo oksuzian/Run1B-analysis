@@ -1,0 +1,14 @@
+{
+  "1440": {
+    "MuBeamCat_rate": 0.01278168,
+    "MuminusStopsCat_rate": 7.48049609921984e-05,
+    "purpose": "Sim_best",
+    "version": "v1_4"
+  },
+  "1200": {
+    "MuBeamCat_rate": 0.00434661193223865,
+    "MuminusStopsCat_rate": 0.000358368658965344,
+    "purpose": "MDC2020_best",
+    "version": "v1_1"
+  }
+}

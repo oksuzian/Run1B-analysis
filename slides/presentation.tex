@@ -1,0 +1,82 @@
+\documentclass{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+\usepackage{graphicx}
+
+\title{Run1B event ntuple distributions}
+\subtitle{Calorimeter, tracker, and KL fit from EventNtuple}
+\author{}
+\institute{}
+\date{}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\begin{frame}{Event selection}
+  \begin{itemize}
+    \item Max cluster edep $> 60$ MeV
+    \item Cluster time: $600 \leq t < 1650$ ns
+    \item Cluster-level cut: energy $> 60$ MeV in calo histograms
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{DIOtail80MixLowTriggerable-KL --- Calorimeter}
+  \centering
+  \includegraphics[width=0.92\textwidth,height=0.68\textheight,keepaspectratio]{../plots/nts.mu2e.DIOtail80MixLowTriggerable-KL.Run1Bab2_best_v1_2_calo_distributions.png}
+\end{frame}
+
+\begin{frame}{DIOtail80MixLowTriggerable-KL --- Tracker + KL}
+  \centering
+  \includegraphics[width=0.92\textwidth,height=0.68\textheight,keepaspectratio]{../plots/nts.mu2e.DIOtail80MixLowTriggerable-KL.Run1Bab2_best_v1_2_tracker_distributions.png}
+\end{frame}
+
+\begin{frame}{NoPrimaryMixLowTriggerable-KL --- Calorimeter}
+  \centering
+  \includegraphics[width=0.92\textwidth,height=0.68\textheight,keepaspectratio]{../plots/nts.mu2e.NoPrimaryMixLowTriggerable-KL.Run1Bab2_best_v1_2_calo_distributions.png}
+\end{frame}
+
+\begin{frame}{NoPrimaryMixLowTriggerable-KL --- Tracker + KL}
+  \centering
+  \includegraphics[width=0.92\textwidth,height=0.68\textheight,keepaspectratio]{../plots/nts.mu2e.NoPrimaryMixLowTriggerable-KL.Run1Bab2_best_v1_2_tracker_distributions.png}
+\end{frame}
+
+\begin{frame}{CE (signal) --- Calorimeter}
+  \centering
+  \includegraphics[width=0.92\textwidth,height=0.68\textheight,keepaspectratio]{../plots/nts.mu2e.CeEndpointMixLowTriggerable-KL.Run1Bab2_best_v1_2_calo_distributions.png}
+\end{frame}
+
+\begin{frame}{CE (signal) --- Tracker + KL}
+  \centering
+  \includegraphics[width=0.92\textwidth,height=0.68\textheight,keepaspectratio]{../plots/nts.mu2e.CeEndpointMixLowTriggerable-KL.Run1Bab2_best_v1_2_tracker_distributions.png}
+\end{frame}
+
+\begin{frame}{CE OnSpill --- Calorimeter}
+  \centering
+  \includegraphics[width=0.92\textwidth,height=0.68\textheight,keepaspectratio]{../plots/nts.mu2e.CeEndpointOnSpillTriggerable-KL.Run1Bab2_best_v1_2_calo_distributions.png}
+\end{frame}
+
+\begin{frame}{CE OnSpill --- Tracker + KL}
+  \centering
+  \includegraphics[width=0.92\textwidth,height=0.68\textheight,keepaspectratio]{../plots/nts.mu2e.CeEndpointOnSpillTriggerable-KL.Run1Bab2_best_v1_2_tracker_distributions.png}
+\end{frame}
+
+\begin{frame}{To do}
+  \begin{itemize}
+    \item Investigate and remove the peak at 1650 ns
+    \item Simulate 10\% pileup intensity
+    \item Prefilter primaries on energy deposition
+    \item Remove fitcon cut from line fitter, and keep all the events regardless of reconstruction
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item Plots from \texttt{analysis/plot\_kl\_distributions.py}
+    \item Event selection: max cluster edep $> 60$ MeV, cluster time in [600, 1650) ns
+    \item Cluster-level cut: energy $> 60$ MeV
+    \item Datasets: DIOtail80, NoPrimary, CeEndpoint (Mix + OnSpill) (Run1Bab2\_best\_v1\_2)
+  \end{itemize}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,270 @@
+\documentclass{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+\usepackage{graphicx}
+
+\title{Calorimeter Energy: Cluster vs Track-Matched}
+\subtitle{DIO background \& CE signal overlay --- Low mode, 1 week}
+\author{}
+\institute{}
+\date{}
+
+\begin{document}
+
+\frame{\titlepage}
+
+\begin{frame}{Overview}
+  \begin{itemize}
+    \item Compare two approaches to calorimeter energy:
+    \begin{enumerate}
+      \item \textbf{Max calo cluster energy} (\texttt{caloclusters.energyDep\_}) --- global max cluster per event
+      \item \textbf{TrkCaloHit energy} (\texttt{trkcalohit.edep}) --- cluster matched to reconstructed KL track
+    \end{enumerate}
+    \item Normalization: Low beam mode, 1 week, Run1B SimEfficiencies
+    \item CE signal: $R_{\mu e} = 10^{-9}$
+    \item DIO tails: 0--60, 60--80, 80--90, 90--$\infty$ MeV
+    \item KL fit required for all events
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Normalization: Low = 1\% of single batch (3.84\,kW)}
+  \small
+  \textbf{Beam mode definition} (matched to Mu2e Sensitivities, Mu2e-doc-53560):
+  \begin{itemize}
+    \item \textbf{Low} = 1\% of single-batch (1 Booster batch, 3.84\,kW)
+    \item Single batch: $3.8\times 10^{19}$ POT in $1.11\times 10^7$\,s live beam, 1.333\,s supercycle
+    \item POT/cycle: 1BB $\approx 4.56\times 10^{12}$, Low $\approx 4.56\times 10^{10}$; duty factor 0.323
+  \end{itemize}
+  \vspace{0.3cm}
+  \textbf{1 week (Low):}
+  \begin{itemize}
+    \item NPOT $\approx 6.69\times 10^{15}$
+    \item Stopped muons $\approx 6.39\times 10^{12}$
+    \item Run1B SimEfficiencies (Sim\_best v1\_4, run 1440) for stopped $\mu$/POT
+  \end{itemize}
+  \vspace{0.2cm}
+  \footnotesize Implemented in \texttt{analysis/normalization.py}; used by \texttt{plot\_calo\_edep\_pyutils.py}.
+\end{frame}
+
+\begin{frame}{Max Calo Cluster Energy (Low, 1 wk)}
+  \centering
+  \includegraphics[width=0.92\textwidth,height=0.75\textheight,keepaspectratio]{../plots/datasets_DIOtail90_inf_KL_Run1B-001_overlay_calocluster.png}
+  \begin{itemize}\small
+    \item Global max cluster --- picks up pileup clusters unrelated to the track
+    \item DIO $>$0 MeV dominates at $10^7$ events from pileup contamination
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{TrkCaloHit Energy (Low, 1 wk)}
+  \centering
+  \includegraphics[width=0.92\textwidth,height=0.75\textheight,keepaspectratio]{../plots/datasets_DIOtail90_inf_KL_Run1B-001_overlay_trkcalohit.png}
+  \begin{itemize}\small
+    \item Track-matched cluster --- only the cluster associated to the KL track
+    \item Pileup contamination eliminated; CE dominates above $\sim$93 MeV
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Comparison: Calo Cluster vs TrkCaloHit}
+  \begin{columns}
+    \begin{column}{0.5\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{../plots/datasets_DIOtail90_inf_KL_Run1B-001_overlay_calocluster.png}\\
+      {\small Max Calo Cluster}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{../plots/datasets_DIOtail90_inf_KL_Run1B-001_overlay_trkcalohit.png}\\
+      {\small TrkCaloHit (track-matched)}
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}
+  \begin{itemize}\small
+    \item Track-calo matching removes pileup background by orders of magnitude
+    \item Only $\sim$7.5\% of KL-fitted tracks have a calo-matched cluster
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{CE vs DIO 80--90: Track-Calo Variables (E$>$90 MeV)}
+  \centering
+  \includegraphics[width=0.92\textwidth,height=0.75\textheight,keepaspectratio]{../plots/ce_vs_dio80_comparison.png}
+  \begin{itemize}\small
+    \item 10 DIO 80--90 events with \texttt{trkcalohit.edep} $>$ 90 MeV (full dataset)
+    \item DIO shows larger $|D_0|$, wider DOCA, larger cluster size, fewer active hits
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{DIO 80--90 Events in Signal Region (edep $>$ 90 MeV)}
+  \centering
+  \tiny
+  \begin{tabular}{rrl|rrr|rrrr|r}
+    \hline
+    Run & Sub & Event & Edep & MaxCalo & $D_0$ & DOCA & CSize & Nact & $\chi^2$/N & CTime \\
+    \hline
+    1440 & 1687 & 491504 & 109.1 & 109.1 &   $-$8.8 &    2.6 &  6 & 16 & 2.19 &  852.0 \\
+    1440 &  846 & 130351 & 108.7 & 108.7 & $-$105.8 & $-$43.1 &  6 & 18 & 3.45 & 1516.4 \\
+    1440 &   37 &  87213 & 108.2 & 108.2 &     9.0 & $-$58.7 &  6 & 13 & 2.34 &  606.3 \\
+    1440 & 1679 & 423910 & 105.9 & 105.9 &   139.7 & $-$23.7 &  8 & 16 & 1.49 &  607.7 \\
+    1440 & 1911 &  64203 & 104.7 & 104.7 & $-$203.3 &   17.9 & 11 & 30 & 4.57 & 1188.0 \\
+    1440 & 1281 & 304946 & 103.4 & 103.4 & $-$131.8 &   32.5 &  4 & 23 & 2.49 &  567.3 \\
+    1440 & 1036 & 136754 & 100.6 & 100.6 & $-$240.0 & $-$29.6 &  5 & 15 & 2.29 & 1179.1 \\
+    1440 &  152 &  55922 &  94.7 &  94.7 & $-$222.2 & $-$16.0 &  3 & 25 & 2.33 & 1230.0 \\
+    1440 & 1647 &  43940 &  94.2 &  94.2 &    22.8 &    6.6 &  3 & 17 & 1.99 &  699.8 \\
+    1440 & 1613 & 212272 &  91.3 &  91.3 & $-$124.5 & $-$54.2 &  7 & 26 & 2.52 & 1222.6 \\
+    \hline
+  \end{tabular}
+  \normalsize
+  \vspace{0.3cm}
+  \begin{itemize}\small
+    \item 10 events from DIO 80--90 with track-matched cluster $>$ 90 MeV
+    \item Edep $=$ MaxCalo for all --- track-matched cluster is the highest in the event
+    \item Cluster times in signal window (567--1516 ns); timing alone does not reject
+    \item Low nactive ($\leq$30), large $|D_0|$ and DOCA suggest pileup-matched tracks
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{MC Truth: Pileup Contamination in Clusters}
+  \centering
+  \tiny
+  \begin{tabular}{rrl|rrrr|r}
+    \hline
+    Run & Sub & Event & Edep & Nsim & $E_{\rm pri}$ & $E_{\rm pileup}$ & Pileup \% \\
+    \hline
+    1440 & 1687 & 491504 & 109.1 & 5 & 75.1 & 36.2 & 33\% \\
+    1440 &  846 & 130351 & 108.7 & 3 & 74.5 & 32.9 & 30\% \\
+    1440 &   37 &  87213 & 108.2 & 5 & 72.5 & 35.7 & 33\% \\
+    1440 & 1679 & 423910 & 105.9 & 4 & 62.9 & 44.3 & 42\% \\
+    1440 & 1911 &  64203 & 104.7 & 6 & 68.4 & 37.5 & 36\% \\
+    1440 & 1281 & 304946 & 103.4 & 5 & 69.4 & 36.1 & 35\% \\
+    1440 & 1036 & 136754 & 100.6 & 2 & 74.0 & 26.9 & 27\% \\
+    1440 &  152 &  55922 &  94.7 & 3 & 68.4 & 25.7 & 27\% \\
+    1440 & 1647 &  43940 &  94.2 & 3 & 69.2 & 24.6 & 26\% \\
+    1440 & 1613 & 212272 &  91.3 & 4 & 64.7 & 27.4 & 30\% \\
+    \hline
+  \end{tabular}
+  \normalsize
+  \vspace{0.3cm}
+  \begin{itemize}\small
+    \item Every cluster has 2--6 sim particles contributing
+    \item Primary DIO electron deposits 63--75 MeV (consistent with 80--90 MeV gen range)
+    \item Pileup adds 25--44 MeV (26--42\%), boosting clusters above 90 MeV
+    \item Clustering uses $\Delta t < 2$~ns window; pileup hits arrive within this window
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Example: Event 491504 --- Crystal-Level Breakdown}
+  \begin{columns}
+    \begin{column}{0.45\textwidth}
+      \small
+      \textbf{Event summary:}
+      \begin{itemize}\footnotesize
+        \item 9 KL tracks, 1 calo-matched
+        \item Edep = 109.1 MeV, $D_0$ = $-$8.8 mm
+        \item MC: 5 particles, $E_{\rm pri}$ = 75.1 MeV
+        \item Pileup: 36.2 MeV (33\%)
+      \end{itemize}
+      \vspace{0.3cm}
+      \textbf{2 clusters in event:}
+      \begin{itemize}\footnotesize
+        \item Cluster 0: 109.1 MeV @ 852 ns (matched)
+        \item Cluster 1: 18.1 MeV @ 759 ns
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.55\textwidth}
+      \centering
+      \small\textbf{Crystal hits in matched cluster}\\[0.2cm]
+      \footnotesize
+      \begin{tabular}{r|r|r|r}
+        \hline
+        Crystal & E [MeV] & Time [ns] & $\Delta t$ [ns] \\
+        \hline
+        285 & 48.34 & 852.0 &  0.0 \\
+        196 & 20.90 & 852.1 &  0.1 \\
+        195 & 18.57 & 852.4 &  0.4 \\
+        284 & 10.23 & 851.7 & $-$0.3 \\
+        112 &  8.33 & 852.6 &  0.6 \\
+        380 &  2.73 & 850.9 & $-$1.0 \\
+        \hline
+        \textbf{Sum} & \textbf{109.1} & & \\
+        \hline
+      \end{tabular}
+    \end{column}
+  \end{columns}
+  \vspace{0.3cm}
+  \begin{itemize}\small
+    \item All crystal hits within 1.6 ns --- indistinguishable from single-particle shower
+    \item Cannot separate primary vs pileup energy at reconstruction level
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Reco configuration: time clustering}
+  \textbf{NoFieldRun1B} (standard no-field, write every event):
+  \begin{itemize}\small
+    \item Time clustering: \texttt{SimpleTimeCluster} $\to$ \texttt{LineFinder} $\to$ \texttt{KKLine}
+    \item Input: ComboHits (default \texttt{makeSH})
+    \item Algorithm: time window/step, min/max straw hits, panel/plane and flag cuts
+    \item No calorimeter, no $\phi$ splitting, no MVA
+  \end{itemize}
+  \vspace{0.25cm}
+  \textbf{NoFieldRun1Ba} (extracted geometry):
+  \begin{itemize}\small
+    \item Time clustering: \texttt{TimeAndPhiClusterFinder} $\to$ \texttt{LineFinder} $\to$ \texttt{KKLine}
+    \item Input: ComboHits \texttt{makePH}; optional CaloClusters (\texttt{UseCaloCluster: true})
+    \item Algorithm: time peaks + optional $\phi$ splitting (\texttt{MaxDeltaPhi}), optional MVA
+    \item \texttt{LineFinder}: \texttt{TimeClusterCollection} = \texttt{TimeAndPhiClusterFinder}, \texttt{ComboHitCollection} = \texttt{makePH}
+  \end{itemize}
+  \vspace{0.2cm}
+  \small \texttt{TimeAndPhiClusterFinder} = time+$\phi$ cluster finder (TrkPatRec); \texttt{SimpleTimeCluster} = time-only (CosmicReco).
+\end{frame}
+
+\begin{frame}{Key Findings}
+  \begin{itemize}
+    \item \textbf{Track-calo matching} (\texttt{trkcalohit.edep}) is essential
+    \begin{itemize}
+      \item Global max cluster energy is dominated by pileup
+      \item Track-matched energy cleanly separates signal from background
+    \end{itemize}
+    \item \textbf{DIO background in signal region} ($>$90 MeV):
+    \begin{itemize}
+      \item DIO $>$90 tail: dominant background, crosses below CE at $\sim$93 MeV
+      \item DIO 80--90: only 10 events above 90 MeV (likely pileup-matched)
+      \item DIO $<$80: no track-matched clusters reach signal region
+    \end{itemize}
+    \item \textbf{Discriminating variables} for remaining DIO background:
+    \begin{itemize}
+      \item Track $D_0$: DIO at larger $|D_0|$
+      \item N active hits: DIO has fewer ($\sim$15--30 vs CE $\sim$30--60)
+      \item Cluster size: DIO tends larger (7--10 vs CE 2--4)
+    \end{itemize}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Statistics Summary}
+  \centering
+  \small
+  \begin{tabular}{l|r|r|r}
+    \hline
+    Dataset & Events & KL fit & Trk-calo match \\
+    \hline
+    DIO 0--60     & 314,181   & 284,323   & 21,080 \\
+    DIO 60--80    & 1,489,237 & 1,348,924 & 101,326 \\
+    DIO 80--90    & 2,571,077 & 2,328,409 & 177,750 \\
+    DIO 90--$\infty$ & 2,891,499 & 2,618,214 & 200,074 \\
+    CE (signal)   & 3,189,865 & 2,889,127 & 220,547 \\
+    \hline
+  \end{tabular}
+  \vspace{0.3cm}
+
+  \begin{tabular}{l|r|r}
+    \hline
+    DIO tail & Yield (Low, 1 wk) & Weight \\
+    \hline
+    $>$0 MeV   & $2.20 \times 10^{12}$ & $7.73 \times 10^{6}$ \\
+    $>$60 MeV  & $6.04 \times 10^{8}$  & $4.48 \times 10^{2}$ \\
+    $>$80 MeV  & $1.33 \times 10^{5}$  & $5.70 \times 10^{-2}$ \\
+    $>$90 MeV  & $1.60 \times 10^{3}$  & $6.12 \times 10^{-4}$ \\
+    CE ($R_{\mu e}=10^{-9}$) & $3.42 \times 10^{3}$ & $1.18 \times 10^{-3}$ \\
+    \hline
+  \end{tabular}
+\end{frame}
+
+\end{document}
