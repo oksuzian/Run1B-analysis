@@ -13,7 +13,6 @@ from utils.genFilterEff import process_dataset
 from utils.samweb_wrapper import get_samweb_wrapper
 from utils.famtree import get_parents, get_dataset_name, get_first_file_from_dataset
 
-
 def get_parent_dataset(dataset_name):
     """Return parent dataset name for a dataset, or None if no parents."""
     first_file = get_first_file_from_dataset(dataset_name)
